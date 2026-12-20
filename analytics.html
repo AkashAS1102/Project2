@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insights &amp; Value — HomeKeep</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="components.css" />
+  <link rel="stylesheet" href="analytics.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Filter ledger by item, room, or serial #... (Press /)"
+              aria-label="Filter insights ledger"
+            />
+            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-ghost" id="exportCsvBtn" type="button">Export CSV</button>
+          <button class="btn btn-ghost" id="printReportBtn" type="button">Print Report</button>
+          <button class="btn btn-primary" id="addItemBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add Item</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view-toolbar">
+          <div class="view-heading">
+            <h2>Household Insights &amp; Insurance Ledger</h2>
+            <p>Value breakdown by room and category, coverage status, and printable asset register.</p>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Asset metrics">
+          <article class="stat-card">
+            <div class="stat-label">Total Asset Value</div>
+            <div class="stat-value" id="insTotalValue">$0</div>
+            <div class="stat-sub" id="insItemCount">0 tracked items</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">Top Room by Value</div>
+            <div class="stat-value" id="insTopRoom" style="font-size:20px;">—</div>
+            <div class="stat-sub" id="insTopRoomValue">$0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">Active Warranties</div>
+            <div class="stat-value" id="insActiveWarranties">0</div>
+            <div class="stat-sub" id="insExpiringWarranties">0 expiring within 60d</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">Serial # Recorded</div>
+            <div class="stat-value" id="insSerialCount">0</div>
+            <div class="stat-sub">Ready for insurance claims</div>
+          </article>
+        </section>
+
+        <section class="analytics-grid" id="chartsGrid"></section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <span>Asset &amp; Insurance Ledger (<span id="ledgerCount">0</span>)</span>
+          </div>
+          <div id="ledgerContainer"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="ui.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
