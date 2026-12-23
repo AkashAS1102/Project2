@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care &amp; Warranties — HomeKeep</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search appliances, care items, warranties... (Press /)"
+              aria-label="Search care and warranties"
+            />
+            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="addItemBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add Item</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view-toolbar">
+          <div class="view-heading">
+            <h2>Care Schedule &amp; Warranties</h2>
+            <p>Stay ahead of filter swaps, battery checks, and expiring product warranties.</p>
+          </div>
+
+          <div class="tab-pills" id="careTabs" role="tablist">
+            <button class="tab-pill active" data-tab="all" role="tab" aria-selected="true">All Tracked</button>
+            <button class="tab-pill" data-tab="attention" role="tab" aria-selected="false">Needs Attention</button>
+            <button class="tab-pill" data-tab="warranties" role="tab" aria-selected="false">Warranties Only</button>
+          </div>
+        </section>
+
+        <section id="careContainer" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="ui.js"></script>
+  <script src="care.js"></script>
+</body>
+</html>
